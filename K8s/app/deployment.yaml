@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: application-tracker
+  namespace: apps
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: application-tracker
+  template:
+    metadata:
+      labels:
+        app: application-tracker
+    spec:
+      containers:
+        - name: application-tracker
+          image: application-tracker-service:1.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: docker
+            - name: DB_HOST
+              value: postgres-service
